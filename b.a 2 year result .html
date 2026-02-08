@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayush ❤️ Nitisha</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  overflow:hidden;
+  background:#ff69b4;
+  text-align:center;
+  color:white;
+}
+
+/* Center box */
+.screen{
+  position:absolute;
+  width:100%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  margin:10px;
+  cursor:pointer;
+  background:white;
+  color:#ff4b7d;
+  font-weight:bold;
+}
+
+/* Heart rain */
+.heart{
+  position:fixed;
+  top:-10px;
+  color:red;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* GIF Styling */
+img.catkiss {
+  display: block;
+  margin: 20px auto;
+  max-width: 250px;
+}
+
+/* Text styling */
+h1, h2{
+  margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<h3 style="
+     margin-bottom:15px;
+     font-size:20px;
+     color:#fff;
+     text-shadow: 0 0 8px #fff, 0 0 15px #ff69b4, 0 0 20px #ff1493;"> together since
+   5 July 2022 💌
+</h3>
+
+<div id="start" class="screen">
+  <h2>For Someone Special ❤️</h2>
+  
+  <!-- Starting screen permanent cat love GIF (new one) -->
+  <img class="catkiss" 
+       src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUycTVtMDJxZTh0ZDN6YmsydHgwdDkxd2I2c2ZuOWtob3oyY2E1cXpwZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3IssNhLo1hCEnRhgZP/giphy.gif" 
+       alt="Cute Cat Love GIF">
+  
+  <button onclick="showKissAnimation()">Open 💌</button>
+</div>
+
+<!-- GIF Animation Screen -->
+<div id="kissAnimation" class="screen" style="display:none;">
+  <img class="catkiss" 
+       src="https://i.pinimg.com/originals/2d/c1/d4/2dc1d4306778b0b7b6ca67d1d3e219f5.gif" 
+       alt="Romantic Cat Kiss">
+</div>
+
+<!-- PROPOSAL -->
+<div id="proposal" class="screen" style="display:none">
+  <h1>Will you marry me my rasmalai ? 💍</h1>
+  <button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+  <button onclick="noClicked()">No 🙈</button>
+</div>
+
+<!-- CAT KISS (YES FLOW) -->
+<div id="kiss" class="screen" style="display:none">
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+       width="260">
+</div>
+
+<!-- FINAL MESSAGE -->
+<div id="final" class="screen" style="display:none">
+  <!-- Final screen GIF stays unchanged (old one) -->
+  <img class="catkiss" 
+       src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" 
+       alt="Cute Love GIF">
+  <h1>I love you my wifey umaah ❤️</h1>
+</div>
+
+<script>
+
+/* Heart Rain Function */
+function heartRain(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove()},5000);
+  },200);
+}
+
+/* Start rain immediately */
+heartRain();
+
+/* Show GIF animation first */
+function showKissAnimation(){
+  document.getElementById("start").style.display = "none";
+  document.getElementById("kissAnimation").style.display = "block";
+
+  setTimeout(()=>{
+    document.getElementById("kissAnimation").style.display = "none";
+    document.getElementById("proposal").style.display = "block";
+  }, 2500);
+}
+
+/* No Button Growth */
+let yesSize = 1;
+
+function noClicked(){
+  yesSize += 0.1;
+  document.getElementById("yesBtn").style.transform = "scale(" + yesSize + ")";
+}
+
+/* Yes Flow */
+function yesClicked(){
+  document.getElementById("proposal").style.display="none";
+  document.getElementById("kiss").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("kiss").style.display="none";
+    document.getElementById("final").style.display="block";
+  },2500);
+}
+
+</script>
+
+</body>
+</html>
